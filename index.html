@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEXIL — Kinetic Streetwear Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-mood="acid">
+  <!-- Top Signal Bar -->
+  <div class="signal-bar">
+    <div class="signal-inner">
+      <span class="mono">VEXIL // ARCHIVE 09</span>
+      <span class="signal-sep">/</span>
+      <span class="mono">ALL 16 PIECES IN STOCK</span>
+      <span class="signal-sep hide-sm">/</span>
+      <span class="mono hide-sm">COD AVAILABLE (RS. 150 FEE)</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">VEXIL</span>
+      </a>
+
+      <div class="mood-switcher" role="group" aria-label="Theme mood">
+        <button class="mood-btn is-active" data-mood-set="acid">ACID</button>
+        <button class="mood-btn" data-mood-set="ember">EMBER</button>
+        <button class="mood-btn" data-mood-set="ice">ICE</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search archive">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+        <button class="bag-pill" id="cartToggle" aria-label="Open bag">
+          <span class="mono">BAG</span>
+          <span class="bag-badge" id="cartCount">00</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Bar -->
+  <div class="search-drawer" id="searchDrawer" aria-hidden="true">
+    <div class="search-inner">
+      <span class="mono">FIND:</span>
+      <input type="search" id="searchInput" placeholder="Type jacket, jersey, knit, SKU..." autocomplete="off" />
+      <button class="icon-btn" id="searchClose" aria-label="Close search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="5" y1="5" x2="19" y2="19"></line>
+          <line x1="19" y1="5" x2="5" y2="19"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="search-grid" id="searchResults"></div>
+  </div>
+
+  <main id="top">
+    <!-- Kinetic Deck Hero -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-tag">
+          <span class="mono">EDITION 09 // KINETIC DROP</span>
+        </div>
+
+        <h1 class="hero-headline">
+          HEAVY<br />
+          <span class="serif-italic">Raw</span><br />
+          FORM.
+        </h1>
+
+        <p class="hero-copy">
+          Limited-run crocodile-embossed outerwear, 420 GSM distressed knits, and open-mesh jerseys. Tap the deck to cycle featured pieces.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#catalog" class="btn-acid">SHOP ARCHIVE [16]</a>
+          <button class="btn-ghost" id="cycleDeckBtn">NEXT PIECE &rarr;</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="deck-stage" id="deckStage" aria-label="Featured garment deck"></div>
+        <div class="deck-controls">
+          <span class="mono" id="deckLabel">01 / 04 — BLACK CROC JACKET</span>
+          <button class="btn-mini" id="deckAddBtn">+ ADD FEATURED</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continuous Kinetic Marquee -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track">
+        <span>VEXIL ATELIER</span>
+        <span class="ticker-dot">*</span>
+        <span>ALL STOCK LIVE</span>
+        <span class="ticker-dot">*</span>
+        <span>UP TO 80% OFF</span>
+        <span class="ticker-dot">*</span>
+        <span>COD RS. 150</span>
+        <span class="ticker-dot">*</span>
+        <span>VEXIL ATELIER</span>
+        <span class="ticker-dot">*</span>
+        <span>ALL STOCK LIVE</span>
+        <span class="ticker-dot">*</span>
+        <span>UP TO 80% OFF</span>
+        <span class="ticker-dot">*</span>
+        <span>COD RS. 150</span>
+        <span class="ticker-dot">*</span>
+      </div>
+    </div>
+
+    <!-- Catalog -->
+    <section class="catalog-section" id="catalog">
+      <div class="catalog-head">
+        <div>
+          <span class="mono accent-text">01 // FULL ARCHIVE</span>
+          <h2 class="section-title">EVERY PIECE AVAILABLE</h2>
+        </div>
+        <div class="filter-row" role="tablist" aria-label="Filter catalog">
+          <button class="chip is-active" data-filter="all">ALL</button>
+          <button class="chip" data-filter="jackets">OUTERWEAR</button>
+          <button class="chip" data-filter="tees">KNITS &amp; TEES</button>
+          <button class="chip" data-filter="jerseys">JERSEYS</button>
+          <button class="chip" data-filter="bottoms">BOTTOMS</button>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Editorial Split Lookbook -->
+    <section class="lookbook-band">
+      <div class="lookbook-card-wide">
+        <img src="https://www.lurq.in/cdn/shop/files/IMG_2624.jpg?v=1754217272&width=1200" alt="Vexil Lookbook 01" loading="lazy" />
+        <div class="lookbook-overlay">
+          <span class="mono">02 // LOOKBOOK</span>
+          <h3>NOCTURNAL SILHOUETTES</h3>
+          <a href="#catalog" class="btn-acid">EXPLORE CUTS</a>
+        </div>
+      </div>
+      <div class="lookbook-card-wide">
+        <img src="https://www.lurq.in/cdn/shop/files/IMG_2731.png?v=1771084861&width=1200" alt="Vexil Lookbook 02" loading="lazy" />
+        <div class="lookbook-overlay">
+          <span class="mono">03 // MESH SERIES</span>
+          <h3>ENGINEERED JERSEYS</h3>
+          <a href="#catalog" class="btn-acid" data-jump="jerseys">SHOP JERSEYS</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">VEXIL</span>
+        </div>
+        <p class="footer-note">Kinetic streetwear archive. Cash on Delivery available across India (Rs. 150 flat COD charge).</p>
+      </div>
+      <form class="drop-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="EMAIL FOR DROP 10 ALERTS" required />
+        <button type="submit" class="btn-acid">JOIN</button>
+      </form>
+    </div>
+    <p class="drop-msg" id="newsletterMsg"></p>
+    <div class="footer-bottom">
+      <span class="mono">VEXIL ATELIER &copy; 2026</span>
+      <span class="mono">ALL ITEMS IN STOCK</span>
+    </div>
+  </footer>
+
+  <!-- Bag Drawer -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-hidden="true">
+    <div class="bag-head">
+      <span class="mono">YOUR BAG // <span id="bagCountDrawer">00</span></span>
+      <button class="icon-btn" id="cartClose" aria-label="Close bag">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="5" y1="5" x2="19" y2="19"></line>
+          <line x1="19" y1="5" x2="5" y2="19"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="bag-list" id="cartItems"></div>
+    <div class="bag-foot" id="cartFooter">
+      <div class="bag-row"><span class="mono">SUBTOTAL</span><span id="cartSubtotal">Rs. 0.00</span></div>
+      <div class="bag-row"><span class="mono">COD CHARGE</span><span>Rs. 150.00</span></div>
+      <div class="bag-row bag-total"><span class="mono">TOTAL (COD)</span><strong id="cartTotal">Rs. 150.00</strong></div>
+      <button class="btn-acid btn-full" id="checkoutBtn">CHECKOUT WITH COD</button>
+
+      <form class="cod-form" id="codForm" hidden>
+        <input type="text" id="codName" placeholder="FULL NAME" required />
+        <input type="tel" id="codPhone" placeholder="10-DIGIT MOBILE NUMBER" pattern="[0-9]{10}" required />
+        <input type="text" id="codAddress" placeholder="FULL ADDRESS, CITY, PINCODE" required />
+        <button type="submit" class="btn-acid btn-full">CONFIRM COD ORDER</button>
+      </form>
+      <p class="cod-status" id="checkoutStatus"></p>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal-wrap" id="productModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-btn modal-x" id="modalClose" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="5" y1="5" x2="19" y2="19"></line>
+          <line x1="19" y1="5" x2="5" y2="19"></line>
+        </svg>
+      </button>
+      <div class="modal-grid">
+        <div class="modal-pic"><img id="modalImg" src="" alt="" /></div>
+        <div class="modal-copy">
+          <span class="mono accent-text" id="modalSku">VXL-001</span>
+          <h3 id="modalTitle"></h3>
+          <div class="modal-price" id="modalPrices"></div>
+          <p class="modal-desc" id="modalSpec"></p>
+          <div class="size-row" id="sizePills">
+            <button class="size-btn" data-size="S">S</button>
+            <button class="size-btn is-active" data-size="M">M</button>
+            <button class="size-btn" data-size="L">L</button>
+            <button class="size-btn" data-size="XL">XL</button>
+          </div>
+          <button class="btn-acid btn-full" id="modalAddBtn">ADD TO BAG</button>
+          <p class="modal-msg" id="modalFeedback"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
